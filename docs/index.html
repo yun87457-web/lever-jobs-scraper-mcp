@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lever Jobs Scraper — Live US + EU Coverage Checker (1,663 Boards)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: #1f293d;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #10b981;
+      --accent2: #3b82f6;
+      --chip: #1a2438;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { margin-bottom: 24px; }
+    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .stat strong { color: #fff; font-size: 16px; display: block; }
+    .search-box { position: relative; margin-bottom: 14px; }
+    input[type="search"] {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 1px solid #2b3a55;
+      background: #0f1522;
+      color: #fff;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center; }
+    select, button.pill {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.pill.active { background: var(--accent); border-color: var(--accent); color: #052e16; font-weight: 600; }
+    .meta-bar { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .co-name { font-weight: 600; font-size: 15px; color: #fff; }
+    .jobs-badge {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+    .tag { background: var(--chip); padding: 2px 8px; border-radius: 6px; text-decoration: none; color: var(--muted); }
+    .tag.eu { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; font-weight: 600; }
+    .tag.yc { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
+    .tag.li { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+    .tag.li:hover { background: rgba(59, 130, 246, 0.28); color: #93c5fd; }
+    .actions { display: flex; gap: 8px; }
+    .btn {
+      flex: 1;
+      background: #172338;
+      color: #cfe0ff;
+      border: 1px solid #263859;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover { background: #1f304d; border-color: var(--accent2); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #052e16; font-weight: 600; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .cta {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      background: var(--accent);
+      color: #052e16;
+    }
+    .cta.secondary { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #10b981; color: #052e16; font-weight: 600;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Lever Jobs Scraper — Live US + EU Coverage Checker</h1>
+      <p class="sub">Instant client-side typeahead across 1,663 live-verified US &amp; EU Lever employers (1,591 US + 72 EU · 61,708 hydrated jobs, refreshed every 2 hours), with 1,000 official LinkedIn pages, 89 Y Combinator startups, and 20 verified NYSE/Nasdaq tickers. Type any company, domain, ticker, YC batch, or industry to verify coverage and copy a ready-to-run Apify JSON or MCP prompt.</p>
+      <div class="stats" id="stats">
+        <div class="stat"><strong id="st-boards">—</strong>US + EU Lever Boards</div>
+        <div class="stat"><strong id="st-jobs">—</strong>Live Open Jobs</div>
+        <div class="stat"><strong id="st-li">—</strong>Official LinkedIn Pages</div>
+        <div class="stat"><strong id="st-yc">—</strong>YC &amp; SEC Public</div>
+        <div class="stat"><strong id="st-updated">—</strong>Last Verified (UTC)</div>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="https://apify.com/spiky_closet/lever-jobs-scraper" target="_blank" rel="noopener">Run on Apify ($1.00/1K · $0.70 Gold · $0 Start)</a>
+        <a class="cta secondary" href="https://github.com/yun87457-web/lever-jobs-scraper-mcp" target="_blank" rel="noopener">GitHub &amp; MCP Docs</a>
+      </div>
+    </header>
+
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Type any company, domain, ticker, YC batch, or industry... (e.g. Palantir, Zoox, Veeva, Match Group, Aave, PLTR, VEEV)" autocomplete="off" autofocus />
+    </div>
+
+    <div class="filters">
+      <button class="pill" id="btn-eu">EU Cluster Only (api.eu.lever.co)</button>
+      <button class="pill" id="btn-yc">YC Only</button>
+      <button class="pill" id="btn-public">SEC Public Only</button>
+      <button class="pill" id="btn-li">Has LinkedIn</button>
+      <select id="sel-industry"><option value="">All Industries</option></select>
+      <select id="sel-sort">
+        <option value="jobs">Sort: Open Jobs (High → Low)</option>
+        <option value="emp">Sort: Employees (High → Low)</option>
+        <option value="name">Sort: Name (A → Z)</option>
+      </select>
+    </div>
+
+    <div class="meta-bar">
+      <span id="match-count">Loading verified Lever US+EU catalog...</span>
+      <span id="latency"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    let catalog = [];
+    let euOnly = false;
+    let ycOnly = false;
+    let publicOnly = false;
+    let liOnly = false;
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => Number(n || 0).toLocaleString("en-US");
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => showToast(label));
+    }
+
+    function linkedInUrl(li) {
+      if (!li) return "";
+      if (li.startsWith("http")) return li;
+      if (li.startsWith("school/") || li.startsWith("company/")) return "https://www.linkedin.com/" + li;
+      return "https://www.linkedin.com/company/" + li;
+    }
+
+    function render() {
+      const t0 = performance.now();
+      const rawQ = $("q").value.trim().toLowerCase();
+      const ind = $("sel-industry").value;
+      const sortBy = $("sel-sort").value;
+
+      let rows = catalog.filter(e => {
+        if (euOnly && (e.rg || "us") !== "eu") return false;
+        if (ycOnly && !e.y) return false;
+        if (publicOnly && !e.p) return false;
+        if (liOnly && !e.li) return false;
+        if (ind && (e.i || "") !== ind) return false;
+        if (!rawQ) return true;
+        return e._hay.includes(rawQ);
+      });
+
+      if (sortBy === "emp") rows.sort((a, b) => (b.e || 0) - (a.e || 0) || (b.j || 0) - (a.j || 0));
+      else if (sortBy === "name") rows.sort((a, b) => a.n.localeCompare(b.n));
+      else rows.sort((a, b) => (b.j || 0) - (a.j || 0));
+
+      const dt = (performance.now() - t0).toFixed(2);
+      $("match-count").textContent = `${fmt(rows.length)} matching US+EU Lever boards (showing top ${Math.min(rows.length, 60)})`;
+      $("latency").textContent = `Filtered in ${dt} ms`;
+
+      const slice = rows.slice(0, 60);
+      const grid = $("grid");
+      grid.innerHTML = slice.map(e => {
+        const jsonPayload = JSON.stringify({ companies: [e.d || e.n], maxItems: 50, descriptionType: "markdown" }, null, 2);
+        const mcpPrompt = `Use the search_lever_jobs MCP tool to fetch the latest open roles at ${e.n} (${e.d || e.n}) with dual-layer 7-interval USD salaries, equity signals, /apply application form questions, and official LinkedIn metadata.`;
+        const tags = [];
+        if (e.rg === "eu") tags.push(`<span class="tag eu">EU Cluster</span>`);
+        if (e.y) tags.push(`<span class="tag yc">YC ${esc(e.y)}</span>`);
+        if (e.t) tags.push(`<span class="tag">${esc(e.t)}</span>`);
+        if (e.d) tags.push(`<span class="tag">${esc(e.d)}</span>`);
+        if (e.i) tags.push(`<span class="tag">${esc(e.i)}</span>`);
+        if (e.e) tags.push(`<span class="tag">${fmt(e.e)} emp</span>`);
+        if (e.li) tags.push(`<a class="tag li" href="${escAttr(linkedInUrl(e.li))}" target="_blank" rel="noopener">LinkedIn ↗</a>`);
+        return `<div class="card">
+          <div>
+            <div class="card-top">
+              <div class="co-name">${esc(e.n)}</div>
+              <div class="jobs-badge">${fmt(e.j)} jobs</div>
+            </div>
+            <div class="tags" style="margin-top:8px">${tags.join("")}</div>
+          </div>
+          <div class="actions">
+            <button class="btn" data-copy='${escAttr(jsonPayload)}' data-label="Copied Apify JSON for ${escAttr(e.n)}">Copy Apify JSON</button>
+            <button class="btn primary" data-copy='${escAttr(mcpPrompt)}' data-label="Copied MCP prompt for ${escAttr(e.n)}">Copy MCP Prompt</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function escAttr(s) { return esc(s); }
+
+    document.addEventListener("click", ev => {
+      const btn = ev.target.closest("button[data-copy]");
+      if (btn) copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+    });
+
+    $("q").addEventListener("input", render);
+    $("sel-industry").addEventListener("change", render);
+    $("sel-sort").addEventListener("change", render);
+    $("btn-eu").addEventListener("click", () => {
+      euOnly = !euOnly;
+      $("btn-eu").classList.toggle("active", euOnly);
+      render();
+    });
+    $("btn-yc").addEventListener("click", () => {
+      ycOnly = !ycOnly;
+      $("btn-yc").classList.toggle("active", ycOnly);
+      render();
+    });
+    $("btn-public").addEventListener("click", () => {
+      publicOnly = !publicOnly;
+      $("btn-public").classList.toggle("active", publicOnly);
+      render();
+    });
+    $("btn-li").addEventListener("click", () => {
+      liOnly = !liOnly;
+      $("btn-li").classList.toggle("active", liOnly);
+      render();
+    });
+
+    fetch("./lever_coverage_public.json")
+      .then(r => r.json())
+      .then(data => {
+        const emps = data.employers || [];
+        const liCount = emps.filter(e => e.li).length;
+        const ycCount = emps.filter(e => e.y).length;
+        const pubCount = emps.filter(e => e.p).length;
+        $("st-boards").textContent = `${fmt(data.totalBoards || emps.length)} (${fmt(data.usBoards)} US · ${fmt(data.euBoards)} EU)`;
+        $("st-jobs").textContent = fmt(data.totalJobs);
+        $("st-li").textContent = fmt(liCount);
+        $("st-yc").textContent = `${fmt(ycCount)} YC · ${fmt(pubCount)} SEC`;
+        $("st-updated").textContent = (data.generatedAt || "").slice(0, 10);
+
+        const indCount = {};
+        catalog = emps.map(e => {
+          if (e.i) indCount[e.i] = (indCount[e.i] || 0) + 1;
+          e._hay = [e.n, e.d, e.t, e.i, e.c, e.y, e.li, e.rg].filter(Boolean).join(" ").toLowerCase();
+          return e;
+        });
+        const topInds = Object.entries(indCount).sort((a, b) => b[1] - a[1]).slice(0, 35);
+        const sel = $("sel-industry");
+        for (const [k, cnt] of topInds) {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = `${k} (${cnt})`;
+          sel.appendChild(opt);
+        }
+        render();
+      })
+      .catch(err => {
+        $("match-count").textContent = "Failed loading coverage catalog: " + err;
+      });
+  </script>
+</body>
+</html>

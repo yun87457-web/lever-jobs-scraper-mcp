@@ -1,0 +1,38 @@
+{
+  "name": "lever-jobs-scraper-mcp",
+  "version": "2.0.0",
+  "description": "Fast Go MCP server for 1,663 live US & EU Lever boards (61K+ hydrated jobs, refreshed every 2h) with dual-layer 7-interval USD salaries + Palantir JD recovery, native api.eu.lever.co support, /apply form questions, /teams /departments /locations structures, single-job UUID lookup, 89 YC startups, 1,000 official LinkedIn URLs, 20 SEC tickers, and Cross-ATS fallback.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "lever-jobs-scraper-mcp": "bin/mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "lever",
+    "lever-jobs",
+    "jobs-api",
+    "careers",
+    "ats",
+    "hiring-signals",
+    "salary",
+    "eu-lever",
+    "y-combinator",
+    "apify"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yun87457-web/lever-jobs-scraper-mcp.git"
+  },
+  "homepage": "https://yun87457-web.github.io/lever-jobs-scraper-mcp/",
+  "mcpName": "io.github.yun87457-web/lever-jobs-scraper-mcp"
+}
