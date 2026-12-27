@@ -2,6 +2,8 @@
 
 ![Ours - Lever Jobs Scraper v2.0 vs named Apify competitors](https://raw.githubusercontent.com/yun87457-web/adpulse-mcp-servers/main/assets/benchmarks/lever-jobs-v20-comparison.png)
 
+[![yun87457-web/lever-jobs-scraper-mcp MCP server](https://glama.ai/mcp/servers/yun87457-web/lever-jobs-scraper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yun87457-web/lever-jobs-scraper-mcp)
+
 **Zero-browser Go Lever jobs scraper, 61,708-job global search index across 1,663 live verified US & EU Lever boards (1,591 US + 72 EU, refreshed every 2 hours), and Streamable HTTP + `npx` MCP server — with 128 MB uncapped streaming (Veeva's 11.93 MB board / 869 jobs in 2.24s), native `api.eu.lever.co` support, dual-layer 7-interval USD salaries + Palantir JD recovery (76.2%), `/apply` application form schemas (`includeQuestions: true`), `/teams`, `/departments` & `/locations` endpoints, single-job UUID lookups (`$0 closed_job`), 1,468 official domains, 1,000 LinkedIn pages, 89 YC startups, 20 verified SEC NYSE/Nasdaq tickers, and Cross-ATS fallback.**
 
 - **[Run Lever Jobs Scraper on Apify Store](https://apify.com/spiky_closet/lever-jobs-scraper)** — **FREE** (**$0 creator fee** · user pays Apify compute, ~$0.00006/batch run · filtered-out, unchanged delta & closed rows cost **$0**).
