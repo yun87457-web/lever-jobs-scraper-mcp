@@ -4,7 +4,7 @@
 
 **Zero-browser Go Lever jobs scraper, 61,708-job global search index across 1,663 live verified US & EU Lever boards (1,591 US + 72 EU, refreshed every 2 hours), and Streamable HTTP + `npx` MCP server — with 128 MB uncapped streaming (Veeva's 11.93 MB board / 869 jobs in 2.24s), native `api.eu.lever.co` support, dual-layer 7-interval USD salaries + Palantir JD recovery (76.2%), `/apply` application form schemas (`includeQuestions: true`), `/teams`, `/departments` & `/locations` endpoints, single-job UUID lookups (`$0 closed_job`), 1,468 official domains, 1,000 LinkedIn pages, 89 YC startups, 20 verified SEC NYSE/Nasdaq tickers, and Cross-ATS fallback.**
 
-- **[Run Lever Jobs Scraper on Apify Store](https://apify.com/spiky_closet/lever-jobs-scraper)** — **$1.00 / 1K jobs** ($0.70 Gold+ · **$0 start fee** · **1-job minimum** · filtered-out, unchanged delta & closed rows cost **$0**). Free Apify accounts include $5/month credit (**up to 5,000 free jobs/month**).
+- **[Run Lever Jobs Scraper on Apify Store](https://apify.com/spiky_closet/lever-jobs-scraper)** — **FREE** (**$0 creator fee** · user pays Apify compute, ~$0.00006/batch run · filtered-out, unchanged delta & closed rows cost **$0**).
 - **[Search 1,663 Live US & EU Lever Boards in the Free Coverage Checker](https://yun87457-web.github.io/lever-jobs-scraper-mcp/)** — instant typeahead across verified employers, EU vs US cluster badges, 89 Y Combinator startups, 20 SEC tickers, and 1,000 official LinkedIn pages.
 - **npm (`stdio` MCP):** `npx -y lever-jobs-scraper-mcp`
 - **Remote Streamable HTTP MCP:** `https://spiky-closet--lever-jobs-scraper.apify.actor/mcp`
@@ -38,7 +38,7 @@ Add Lever job search and hiring intelligence using Lever Jobs Scraper (https://a
 7. **Live `/teams`, `/departments` & `/locations` Board Structure Modes:** Inspect any US or EU Lever board's live team, department, or location distribution with open, remote, and salaried role counts (`1 × company-summary` per board).
 8. **Single-Job UUID Lookups (`$0 closed_job`):** Fetch `zoox:<uuid>`, `eu:<slug>:<uuid>`, `lever:eu:<slug>:<uuid>`, or full US/EU Lever posting URLs directly. Closed postings return a clean `$0` `closed_job` (`status: "closed"`) record with exit code `0`.
 9. **1,468 Official Domains, 1,000 LinkedIn Pages, 89 YC Startups & 20 SEC Tickers ($0 Included):** Clean-room attributed company metadata including `PLTR`, `VEEV`, `MBLY`, `ELF`, `CLSK`, `GRAL`, `WLTH`, `WT`, and more.
-10. **Zero-Drift Stateful Delta Monitoring (`onlyNewOrChanged: true`) & Cross-ATS Fallback:** Unified Direct == Global version hash emits strictly new/changed postings plus verified `$0 closed_job` notices, and transparently falls back across 13 ATS platforms (or set `leverOnly: true` for strict `$0` rejection).
+10. **Zero-Drift Stateful Delta Monitoring (`onlyNewOrChanged: true`) & Cross-ATS Fallback:** Unified Direct == Global version hash emits strictly new/changed postings plus verified `$0 closed_job` notices, and transparently falls back across 17 ATS platforms (or set `leverOnly: true` for strict `$0` rejection).
 
 ---
 
@@ -162,12 +162,12 @@ Base URL: `https://spiky-closet--lever-jobs-scraper.apify.actor`
 
 ---
 
-## Pricing (`$0` Start Fee · Pay-Per-Event)
+## Pricing (FREE — `$0` Creator Fee)
 
-| Event | Free Tier | Gold+ Tier | Free `$5/mo` Credit Covers |
+| Event | Free Tier | Gold+ Tier | Notes |
 | :--- | :---: | :---: | :--- |
-| `job-result` (normalized job record) | `$1.00 / 1K` | **`$0.70 / 1K`** | **5,000 jobs/month** |
-| `company-summary` (`mode: "summary"`, `teams`, `departments`, `locations`) | `$1.50 / 1K` | **`$1.00 / 1K`** | **3,333 summaries/month** |
+| `job-result` (normalized job record) | `FREE ($0 creator fee)` | `FREE ($0 creator fee)` | User pays Apify compute (`~$0.00006/batch run`) |
+| `company-summary` (`mode: "summary"`, `teams`, `departments`, `locations`) | `FREE ($0 creator fee)` | `FREE ($0 creator fee)` | User pays Apify compute (`~$0.00006/batch run`) |
 | `closed_job` / empty / filtered rows | **`$0`** | **`$0`** | Always free |
 
 ---
@@ -191,4 +191,4 @@ Set `includeQuestions: true` to parse Lever's `/apply` page (standard fields, `b
 - **[Greenhouse Jobs Scraper & Global API](https://apify.com/spiky_closet/greenhouse-jobs-scraper)** — 8,500+ live Greenhouse boards
 - **[Ashby Jobs Scraper & Global API](https://apify.com/spiky_closet/ashby-jobs-scraper)** — 3,771 live Ashby boards & 614 YC startups
 
-**中文快速开始：** 无需浏览器与代理，直接输入公司名/域名/Slug（如 `["Zoox", "Match Group", "Palantir"]` 或欧洲区 `["eu:aavelabs"]`），或开启 `"searchAllCompanies": true` 全局搜索 **1,663 家美欧 Lever 企业在招 61,708+ 岗位**（每 2 小时同步，支持 30 种货币薪资折算、`/apply` 申请表字段、Teams/Departments/Locations 结构及 MCP 协议）。`$0` 启动费，按有效结果计费（`$1.00 / 1,000` 岗位）。
+**中文快速开始：** 无需浏览器与代理，直接输入公司名/域名/Slug（如 `["Zoox", "Match Group", "Palantir"]` 或欧洲区 `["eu:aavelabs"]`），或开启 `"searchAllCompanies": true` 全局搜索 **1,663 家美欧 Lever 企业在招 61,708+ 岗位**（每 2 小时同步，支持 30 种货币薪资折算、`/apply` 申请表字段、Teams/Departments/Locations 结构及 MCP 协议）。`$0` 启动费，免费使用（`$0` 开发者费用，仅消耗 Apify 计算资源约 `$0.00006`/次批量运行）。
