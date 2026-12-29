@@ -1,0 +1,21 @@
+{
+  "node": "n8n-nodes-rolesignal-lever-jobs.leverJobs",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Sales",
+    "Data & Storage"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://rapidapi.com/HYunLe/api/lever-jobs-scraper-global-61k-us-eu-careers-api"
+      }
+    ],
+    "credentialDocumentation": [
+      {
+        "url": "https://rapidapi.com/HYunLe/api/lever-jobs-scraper-global-61k-us-eu-careers-api"
+      }
+    ]
+  }
+}
