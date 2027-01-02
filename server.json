@@ -7,16 +7,16 @@
     "url": "https://github.com/yun87457-web/lever-jobs-scraper-mcp",
     "source": "github"
   },
-  "version": "2.0.0",
+  "version": "2.0.1",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://spiky-closet--lever-jobs-scraper.apify.actor/mcp",
+      "url": "https://api.openagentgateway.shop/lever/mcp",
       "headers": [
         {
-          "name": "Authorization",
-          "description": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)",
-          "isRequired": true,
+          "name": "X-API-Key",
+          "description": "Optional for MCP discovery (initialize/tools/list). Required for tools/call.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
@@ -33,7 +33,7 @@
       "environmentVariables": [
         {
           "name": "APIFY_TOKEN",
-          "description": "Apify API token (FREE — $0 creator fee; user pays Apify compute, ~$0.00006/batch run; $5/month free credit on free Apify accounts)",
+          "description": "Apify API token (FREE \u2014 $0 creator fee; user pays Apify compute, ~$0.00006/batch run; $5/month free credit on free Apify accounts)",
           "isRequired": true,
           "isSecret": true
         }
